@@ -560,6 +560,24 @@ export default function Home() {
         <br />{t("Your details are only sent to write the letter and are not stored.", "Deine Angaben werden nur zum Schreiben des Briefs übermittelt und nicht gespeichert.")}
         <br />{t("Not legal advice — a drafting aid for your own letter. Letters are written in German, French or Italian for Swiss offices.", "Keine Rechtsberatung — eine Formulierungshilfe für deinen eigenen Brief.")}
       </p>
+
+      {/* guides: short answers to the most searched situations (also how people find us) */}
+      <nav className="mt-10 text-xs leading-loose text-center" style={{ color: "var(--ink-3)" }} aria-label="Ratgeber">
+        <p className="kicker mb-2">{t("Guides", "Ratgeber")}</p>
+        {[
+          ["krankenkasse-kuendigen", "Krankenkasse kündigen"],
+          ["krankenkasse-rechnung-abgelehnt", "Krankenkasse lehnt ab"],
+          ["mietzinserhoehung-anfechten", "Mietzinserhöhung anfechten"],
+          ["vermieter-kaution-zurueckfordern", "Mietkaution zurückfordern"],
+          ["einsprache-steuerveranlagung", "Einsprache Steuern"],
+          ["rechtsvorschlag-betreibung", "Rechtsvorschlag"],
+          ["ordnungsbusse-einsprache-frist", "Ordnungsbusse"],
+          ["arbeitszeugnis-berichtigen", "Arbeitszeugnis berichtigen"],
+          ["einsprache-sozialhilfe", "Sozialhilfe-Entscheid"],
+        ].map(([href, label], i) => (
+          <span key={href}>{i > 0 && " · "}<a href={`/${href}`} className="underline">{label}</a></span>
+        ))}
+      </nav>
     </main>
   );
 }

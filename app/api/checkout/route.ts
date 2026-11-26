@@ -3,7 +3,7 @@ import { stripe, allow, clientIp } from "@/app/lib/guard";
 export async function POST(req: Request) {
   if (!allow(`checkout:${clientIp(req)}`, 10, 3_600_000)) return Response.json({ error: "rate_limited" }, { status: 429 });
   const session = await stripe().checkout.sessions.create({
-    payment_method_types: ["card"],
+    // no fixed list: Checkout shows what is switched on in the Stripe dashboard (card, TWINT, Apple/Google Pay)
     mode: "payment",
     currency: "chf",
     line_items: [

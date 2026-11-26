@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   }
 
   const session = await stripe().checkout.sessions.create({
-    payment_method_types: ["card"],
+    // no fixed list: Checkout shows what is switched on in the Stripe dashboard (card, TWINT, Apple/Google Pay)
     mode: "payment",
     currency: "chf",
     customer_email: email.slice(0, 200),
