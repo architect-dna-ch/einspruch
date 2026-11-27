@@ -500,6 +500,7 @@ export default function Home() {
   return (
     <main className="max-w-2xl mx-auto px-5 py-14">
       <LangSwitch de={de} toggle={toggle} />
+      <Season />
       <div className="mb-10">
         <p className="kicker mb-4">Einspruch · Architect-DNA</p>
         <h1 className="display text-4xl md:text-5xl leading-[1.05] mb-4">
@@ -612,5 +613,31 @@ function Paywall({ onBack, t }: { onBack: () => void; t: (en: string, de: string
 
       <button onClick={onBack} className="text-xs  transition-colors">{t("← back to the app", "← zurück zur App")}</button>
     </main>
+  );
+}
+
+/* The topic of the season, on its own: whatever people are searching for this month sits on top,
+ * so the page rides the yearly waves (health insurer, taxes, rent) without anyone posting anything. */
+function Season() {
+  // the page is prerendered at build time: read the date in the visitor's browser, after mount
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => { const id = setTimeout(() => setNow(new Date()), 0); return () => clearTimeout(id); }, []);
+  if (!now) return null;
+  const m = now.getMonth() + 1, d = now.getDate();
+  const pick =
+    (m === 10 || m === 11) && !(m === 11 && d > 30)
+      ? { href: "/krankenkasse-kuendigen", text: `Krankenkasse wechseln: Kündigung muss bis 30.11. eintreffen${m === 11 ? ` – noch ${30 - d} Tage` : ""}` }
+      : m >= 1 && m <= 3
+      ? { href: "/einsprache-steuerveranlagung", text: "Steuerveranlagung zu hoch? 30 Tage für die Einsprache" }
+      : m === 4 || m === 5
+      ? { href: "/mietzinserhoehung-anfechten", text: "Mieterhöhung erhalten? 30 Tage zum Anfechten" }
+      : m === 12
+      ? { href: "/rechtsvorschlag-betreibung", text: "Zahlungsbefehl erhalten? 10 Tage für den Rechtsvorschlag" }
+      : null;
+  if (!pick) return null;
+  return (
+    <a href={pick.href} className="block card px-4 py-3 mb-8 text-sm" style={{ color: "var(--ink)" }}>
+      <span className="kicker mr-2">Jetzt aktuell</span>{pick.text} →
+    </a>
   );
 }
