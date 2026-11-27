@@ -212,7 +212,8 @@ export default function FallpruefungClient() {
           <p className="text-sm mb-4" style={{ color: "var(--ink-2)" }}>
             {t("For CHF 5 I read your case myself — no call centre, no law firm, just me. Within 2–3 days you get a written assessment: pursue it or not, with reasons. I am", "Für CHF 5 lese ich deinen Fall selbst durch — kein Callcenter, keine Kanzlei, nur ich. Innert 2–3 Tagen bekommst du eine schriftliche Einschätzung: weiterverfolgen oder nicht, mit Begründung. Ich bin")}{" "}
             <strong style={{ color: "var(--ink)" }}>{t("not a lawyer", "kein Anwalt")}</strong>{" "}
-            {t("and remain a sole trader — this is not legal advice but practical help from someone who has won a case like this himself (CHF 560 subscription refund during a financial emergency).", "und bleibe ein Einzelunternehmen — das hier ist keine Rechtsberatung, sondern praktische Hilfe von jemandem, der selbst schon so einen Fall gewonnen hat (CHF 560 Abo-Rückerstattung während einer finanziellen Notlage).")}
+            {t("and remain a sole trader — this is not legal advice but practical help from someone who has won a case like this himself (CHF 560 subscription refund during a financial emergency).", "und bleibe ein Einzelunternehmen — das hier ist keine Rechtsberatung, sondern praktische Hilfe von jemandem, der selbst schon so einen Fall gewonnen hat (CHF 560 Abo-Rückerstattung während einer finanziellen Notlage).")}{" "}
+            <a href="/rechtliches#nutzung" className="underline">{t("Terms", "Nutzungsbedingungen")}</a>.
           </p>
 
           <div className="space-y-2 mb-4 text-xs" style={{ color: "var(--ink-3)" }}>

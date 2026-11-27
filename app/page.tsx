@@ -558,6 +558,7 @@ export default function Home() {
 
       <p className="text-xs text-center mt-8 leading-relaxed" style={{ color: "var(--ink-3)" }}>
         {t("Letters free (Groq). Premium with Claude: 3 free, then 10 for CHF 4.90 — one time, no subscription.", "Briefe kostenlos (Groq). Premium mit Claude: 3 gratis, dann 10 für CHF 4.90 — einmalig, kein Abo.")}
+        <br />{t("By paying you accept the ", "Mit dem Kauf akzeptierst du die ")}<a href="/rechtliches#nutzung" className="underline">{t("terms", "Nutzungsbedingungen")}</a>.
         <br />{t("Your details are only sent to write the letter and are not stored.", "Deine Angaben werden nur zum Schreiben des Briefs übermittelt und nicht gespeichert.")}
         <br />{t("Not legal advice — a drafting aid for your own letter. Letters are written in German, French or Italian for Swiss offices.", "Keine Rechtsberatung — eine Formulierungshilfe für deinen eigenen Brief.")}
       </p>
@@ -579,6 +580,9 @@ export default function Home() {
           <span key={href}>{i > 0 && " · "}<a href={`/${href}`} className="underline">{label}</a></span>
         ))}
       </nav>
+      <p className="mt-6 text-xs text-center" style={{ color: "var(--ink-3)" }}>
+        <a href="/rechtliches" className="underline">{t("Imprint, terms & privacy", "Impressum, Nutzungsbedingungen & Datenschutz")}</a>
+      </p>
     </main>
   );
 }

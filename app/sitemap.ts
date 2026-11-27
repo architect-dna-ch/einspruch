@@ -16,6 +16,7 @@ const PAGES = [
   "rechtsvorschlag-betreibung",
   "arbeitszeugnis-berichtigen",
   "einsprache-sozialhilfe",
+  "rechtliches",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
